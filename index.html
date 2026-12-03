@@ -31,7 +31,7 @@ footer{text-align:center;color:#b49daa;font-size:10px;padding:35px}
 <body>
 <div class="app">
 <aside class="side">
-  <div class="brand"><div class="logo">✿</div><div><b>Rosé English</b><small>ACADEMY · 2027</small></div></div>
+  <div class="brand"><div class="logo">✿</div><div><b>Alysia English</b><small>ACADEMY · 2027</small></div></div>
   <div class="navlabel">YOUR LEARNING SPACE</div>
   <nav class="nav">
     <button class="active" data-page="home"><span class="ico">⌂</span> Overview</button>
@@ -67,7 +67,7 @@ footer{text-align:center;color:#b49daa;font-size:10px;padding:35px}
   </section>
 
   <section class="page" id="learn">
-    <div class="sectionhead"><h2>Your learning path</h2><small>Global Success · 12 Units + 4 Reviews</small></div>
+    <div class="sectionhead"><h2>Your learning path</h2><small>Global Success 9 · Units 1–5 + 2 Reviews</small></div>
     <div class="notice">Global Success is the curriculum foundation. Advanced practice is layered on top to prepare for more demanding entrance and gifted-school questions. Unit names follow the textbook; supplementary vocabulary and exam skills are clearly marked as extensions.</div>
     <div class="unitlist" id="units"></div>
     <div class="card" id="unitDetail" style="margin-top:16px"><h3>Choose a unit to begin ♡</h3><p class="muted">Each unit includes detailed explanations, examples, guided practice and an advanced challenge.</p></div>
@@ -114,33 +114,249 @@ footer{text-align:center;color:#b49daa;font-size:10px;padding:35px}
       <p><button class="btn" onclick="saveSettings()">Save settings</button></p><p class="muted" id="settingsFeedback">Your settings are saved in this browser only.</p>
     </div>
   </section>
-  <footer>ROSÉ ENGLISH ACADEMY · Learn with intention, grow with confidence ♡</footer>
+  <footer>ALYSIA ENGLISH ACADEMY · Global Success 9 · textbook-aligned Units 1–5 ♡</footer>
 </main>
 </div>
 <script>
 const units=[
-["Local Community","Community life · traditional crafts","Phrasal verbs, question words and to-infinitive (textbook-based review)"],
-["City Life","Urban issues · city features","Comparatives and language structures"],
-["Healthy Living for Teens","Health · habits · school life","Modal verbs and conditional structures"],
-["Remembering the Past","Past lifestyles · memories","Past continuous and wish structures"],
-["Our Experiences","Experiences · feelings","Present perfect"],
-["Vietnamese Lifestyle: Then and Now","Lifestyle changes · generations","Verb patterns: to-infinitive and V-ing"],
-["Natural Wonders of the World","Nature · landscapes · conservation","Reported questions and related structures"],
-["Tourism","Travel · destinations · experiences","Relative pronouns and clauses"],
-["World Englishes","Languages · communication","Defining relative clauses"],
-["Planet Earth","Environment · habitats · biodiversity","Non-defining relative clauses"],
-["Electronic Devices","Technology · digital life","Suggestions and recommendations"],
-["Career Choices","Jobs · skills · future plans","Adverbial clauses of concession, result and reason"]
-];
+[
+    "Local Community",
+    "Community life · traditional crafts",
+    "Question words before to-infinitives · Phrasal verbs (1)"
+  ],
+[
+    "City Life",
+    "Urban features · city problems and solutions",
+    "Double comparatives · Phrasal verbs (2)"
+  ],
+[
+    "Healthy Living for Teens",
+    "Physical and mental health · schoolwork",
+    "Modal verbs in first conditional sentences"
+  ],
+[
+    "Remembering the Past",
+    "Life in the past · preserving values",
+    "Past continuous · Wish + past simple"
+  ],
+[
+    "Our Experiences",
+    "Experiences · describing feelings",
+    "Present perfect"
+  ]
+  ];
 const wordSets=[
-[{w:"sustainable",p:"/səˈsteɪ.nə.bəl/",t:"adj.",m:"bền vững",e:"The city needs a more sustainable transport system.",c:"sustainable development"},{w:"biodiversity",p:"/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/",t:"n.",m:"đa dạng sinh học",e:"Deforestation threatens biodiversity.",c:"protect biodiversity"},{w:"marginalized",p:"/ˈmɑː.dʒɪ.nə.laɪzd/",t:"adj.",m:"bị gạt ra bên lề",e:"The project supports marginalized communities.",c:"marginalized groups"},{w:"consensus",p:"/kənˈsen.səs/",t:"n.",m:"sự đồng thuận",e:"The team reached a consensus.",c:"reach a consensus"},{w:"mitigate",p:"/ˈmɪt.ɪ.ɡeɪt/",t:"v.",m:"giảm thiểu",e:"Planting trees can mitigate air pollution.",c:"mitigate the impact"}],
-[{w:"resilience",p:"/rɪˈzɪl.i.əns/",t:"n.",m:"khả năng phục hồi",e:"Resilience helps teenagers cope with challenges.",c:"emotional resilience"},{w:"compulsive",p:"/kəmˈpʌl.sɪv/",t:"adj.",m:"cưỡng bách, khó kiểm soát",e:"Compulsive use of social media can affect sleep.",c:"compulsive behaviour"},{w:"inadequacy",p:"/ɪnˈæd.ɪ.kwə.si/",t:"n.",m:"sự thiếu hụt; cảm giác không đủ tốt",e:"Constant comparison may create feelings of inadequacy.",c:"feelings of inadequacy"},{w:"proficiency",p:"/prəˈfɪʃ.ən.si/",t:"n.",m:"sự thành thạo",e:"Regular practice improves language proficiency.",c:"language proficiency"},{w:"alleviate",p:"/əˈliː.vi.eɪt/",t:"v.",m:"làm dịu, giảm nhẹ",e:"Exercise may alleviate stress.",c:"alleviate pressure"}],
-[{w:"deteriorate",p:"/dɪˈtɪə.ri.ə.reɪt/",t:"v.",m:"xấu đi, suy giảm",e:"Air quality may deteriorate in winter.",c:"conditions deteriorate"},{w:"consecutive",p:"/kənˈsek.jə.tɪv/",t:"adj.",m:"liên tiếp",e:"She studied for three consecutive hours.",c:"consecutive days"},{w:"inevitable",p:"/ɪnˈev.ɪ.tə.bəl/",t:"adj.",m:"không thể tránh khỏi",e:"Some changes are inevitable.",c:"an inevitable consequence"},{w:"allocate",p:"/ˈæl.ə.keɪt/",t:"v.",m:"phân bổ",e:"Schools should allocate more time to reading.",c:"allocate resources"},{w:"controversial",p:"/ˌkɒn.trəˈvɜː.ʃəl/",t:"adj.",m:"gây tranh cãi",e:"Screen time is a controversial topic.",c:"a controversial issue"}],
-[{w:"meticulous",p:"/məˈtɪk.jə.ləs/",t:"adj.",m:"tỉ mỉ, cẩn thận",e:"A meticulous review can reveal small errors.",c:"meticulous attention to detail"},{w:"ambiguous",p:"/æmˈbɪɡ.ju.əs/",t:"adj.",m:"mơ hồ, đa nghĩa",e:"The instructions were ambiguous.",c:"an ambiguous statement"},{w:"substantial",p:"/səbˈstæn.ʃəl/",t:"adj.",m:"đáng kể, lớn",e:"The policy brought substantial improvements.",c:"substantial evidence"},{w:"undermine",p:"/ˌʌn.dəˈmaɪn/",t:"v.",m:"làm suy yếu",e:"False information can undermine public trust.",c:"undermine confidence"},{w:"compelling",p:"/kəmˈpel.ɪŋ/",t:"adj.",m:"thuyết phục, hấp dẫn",e:"The writer presents a compelling argument.",c:"compelling evidence"}],
-[{w:"obstacle",p:"/ˈɒb.stə.kəl/",t:"n.",m:"trở ngại",e:"Lack of funding remains a major obstacle.",c:"overcome an obstacle"},{w:"inequality",p:"/ˌɪn.ɪˈkwɒl.ə.ti/",t:"n.",m:"sự bất bình đẳng",e:"Education can help reduce inequality.",c:"social inequality"},{w:"contribute",p:"/kənˈtrɪb.juːt/",t:"v.",m:"đóng góp",e:"Every student can contribute to the discussion.",c:"contribute to society"},{w:"widespread",p:"/ˈwaɪd.spred/",t:"adj.",m:"phổ biến, rộng khắp",e:"The issue has attracted widespread attention.",c:"widespread concern"},{w:"conservation",p:"/ˌkɒn.səˈveɪ.ʃən/",t:"n.",m:"sự bảo tồn",e:"Wildlife conservation requires long-term planning.",c:"wildlife conservation"}],
-[{w:"persuasive",p:"/pəˈsweɪ.sɪv/",t:"adj.",m:"có sức thuyết phục",e:"She made a persuasive argument.",c:"persuasive argument"},{w:"significant",p:"/sɪɡˈnɪf.ɪ.kənt/",t:"adj.",m:"đáng kể, quan trọng",e:"The project had a significant impact.",c:"significant impact"},{w:"efficient",p:"/ɪˈfɪʃ.ənt/",t:"adj.",m:"hiệu quả",e:"An efficient system saves time.",c:"highly efficient"},{w:"interpret",p:"/ɪnˈtɜː.prɪt/",t:"v.",m:"diễn giải",e:"Readers may interpret the poem differently.",c:"interpret evidence"},{w:"assumption",p:"/əˈsʌmp.ʃən/",t:"n.",m:"giả định",e:"The conclusion is based on a false assumption.",c:"make an assumption"}],
-[{w:"consequence",p:"/ˈkɒn.sɪ.kwəns/",t:"n.",m:"hệ quả",e:"Every decision has a consequence.",c:"face the consequences"},{w:"prioritize",p:"/praɪˈɒr.ɪ.taɪz/",t:"v.",m:"ưu tiên",e:"Students should prioritize their tasks.",c:"prioritize learning"},{w:"notion",p:"/ˈnəʊ.ʃən/",t:"n.",m:"khái niệm, quan niệm",e:"The passage challenges the notion of success.",c:"the notion that"},{w:"incentive",p:"/ɪnˈsen.tɪv/",t:"n.",m:"động lực, sự khuyến khích",e:"The scholarship is an incentive to study harder.",c:"financial incentive"},{w:"acquire",p:"/əˈkwaɪər/",t:"v.",m:"tiếp thu, đạt được",e:"Children acquire language through interaction.",c:"acquire knowledge"}]
-];
+[
+    {
+      "w": "police officer",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "cảnh sát",
+      "e": "A community helper who keeps law and order.",
+      "c": "Unit 1 · Global Success 9"
+    },
+    {
+      "w": "garbage collector",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "nhân viên thu gom rác",
+      "e": "A person who collects rubbish.",
+      "c": "Unit 1 · Global Success 9"
+    },
+    {
+      "w": "electrician",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "thợ điện",
+      "e": "A person who installs or repairs electrical systems.",
+      "c": "Unit 1 · Global Success 9"
+    },
+    {
+      "w": "artisan",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "nghệ nhân",
+      "e": "A skilled person who makes things by hand.",
+      "c": "Unit 1 · Global Success 9"
+    },
+    {
+      "w": "handicraft",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "đồ thủ công",
+      "e": "An object made by hand.",
+      "c": "Unit 1 · Global Success 9"
+    }
+  ],
+[
+    {
+      "w": "downtown",
+      "p": "Textbook pronunciation",
+      "t": "n./adv.",
+      "m": "khu trung tâm",
+      "e": "The central part of a city.",
+      "c": "Unit 2 · Global Success 9"
+    },
+    {
+      "w": "concrete jungle",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "rừng bê tông",
+      "e": "A city area with many buildings and little nature.",
+      "c": "Unit 2 · Global Success 9"
+    },
+    {
+      "w": "sky train",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "tàu điện trên cao",
+      "e": "A train that runs on elevated tracks.",
+      "c": "Unit 2 · Global Success 9"
+    },
+    {
+      "w": "metro",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "tàu điện ngầm",
+      "e": "An underground urban railway.",
+      "c": "Unit 2 · Global Success 9"
+    },
+    {
+      "w": "public amenities",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "tiện ích công cộng",
+      "e": "Facilities provided for people in an area.",
+      "c": "Unit 2 · Global Success 9"
+    }
+  ],
+[
+    {
+      "w": "delay",
+      "p": "Textbook pronunciation",
+      "t": "n./v.",
+      "m": "sự trì hoãn; trì hoãn",
+      "e": "To make something happen later than planned.",
+      "c": "Unit 3 · Global Success 9"
+    },
+    {
+      "w": "due date",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "hạn đến hạn",
+      "e": "The date by which something must be completed.",
+      "c": "Unit 3 · Global Success 9"
+    },
+    {
+      "w": "optimistic",
+      "p": "Textbook pronunciation",
+      "t": "adj.",
+      "m": "lạc quan",
+      "e": "Expecting good things to happen.",
+      "c": "Unit 3 · Global Success 9"
+    },
+    {
+      "w": "stressed out",
+      "p": "Textbook pronunciation",
+      "t": "adj.",
+      "m": "căng thẳng",
+      "e": "Very worried or anxious.",
+      "c": "Unit 3 · Global Success 9"
+    },
+    {
+      "w": "distractions",
+      "p": "Textbook pronunciation",
+      "t": "n.",
+      "m": "sự xao nhãng",
+      "e": "Things that take attention away from a task.",
+      "c": "Unit 3 · Global Success 9"
+    }
+  ],
+[
+    {
+      "w": "protect",
+      "p": "Textbook pronunciation",
+      "t": "v.",
+      "m": "bảo vệ",
+      "e": "To keep someone or something safe.",
+      "c": "Unit 4 · Global Success 9"
+    },
+    {
+      "w": "promote",
+      "p": "Textbook pronunciation",
+      "t": "v.",
+      "m": "thúc đẩy; quảng bá",
+      "e": "To encourage or support something.",
+      "c": "Unit 4 · Global Success 9"
+    },
+    {
+      "w": "recognise",
+      "p": "Textbook pronunciation",
+      "t": "v.",
+      "m": "nhận ra; công nhận",
+      "e": "To identify or accept the importance of something.",
+      "c": "Unit 4 · Global Success 9"
+    },
+    {
+      "w": "contribute",
+      "p": "Textbook pronunciation",
+      "t": "v.",
+      "m": "đóng góp",
+      "e": "To give something to help achieve a result.",
+      "c": "Unit 4 · Global Success 9"
+    },
+    {
+      "w": "observe",
+      "p": "Textbook pronunciation",
+      "t": "v.",
+      "m": "quan sát",
+      "e": "To watch carefully.",
+      "c": "Unit 4 · Global Success 9"
+    }
+  ],
+[
+    {
+      "w": "learning by rote",
+      "p": "Textbook pronunciation",
+      "t": "phrase",
+      "m": "học vẹt",
+      "e": "Learning by repeating information until it is memorised.",
+      "c": "Unit 5 · Global Success 9"
+    },
+    {
+      "w": "putting up tents",
+      "p": "Textbook pronunciation",
+      "t": "phrase",
+      "m": "dựng lều",
+      "e": "Setting up tents.",
+      "c": "Unit 5 · Global Success 9"
+    },
+    {
+      "w": "giving a performance",
+      "p": "Textbook pronunciation",
+      "t": "phrase",
+      "m": "biểu diễn",
+      "e": "Presenting a show for an audience.",
+      "c": "Unit 5 · Global Success 9"
+    },
+    {
+      "w": "touring a campus",
+      "p": "Textbook pronunciation",
+      "t": "phrase",
+      "m": "tham quan khuôn viên",
+      "e": "Visiting the buildings and grounds of a school or university.",
+      "c": "Unit 5 · Global Success 9"
+    },
+    {
+      "w": "going snorkelling",
+      "p": "Textbook pronunciation",
+      "t": "phrase",
+      "m": "đi lặn ống thở",
+      "e": "Swimming near the surface with a breathing tube.",
+      "c": "Unit 5 · Global Success 9"
+    }
+  ]
+  ];
 let state=JSON.parse(localStorage.getItem("roseState")||'{"completedSets":[],"tests":[],"reviewAnswers":{},"examDate":"2027-06-01","target":"Grade 10 + Phổ thông Năng khiếu"}');
 const todayKey=()=>new Date().toISOString().slice(0,10);
 const dayIndex=()=>Math.floor((new Date(todayKey())-new Date("2026-12-03"))/86400000);
@@ -151,7 +367,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dat
 document.getElementById("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 function renderCountdown(){let d=new Date(state.examDate+"T00:00:00"),n=new Date(),diff=Math.max(0,d-n);let days=Math.floor(diff/86400000),hrs=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);document.getElementById("countdown").innerHTML=[["DAYS",days],["HRS",hrs],["MIN",mins],["SEC",secs]].map(x=>`<div class="timebox"><b>${String(x[1]).padStart(2,"0")}</b><span>${x[0]}</span></div>`).join("")}
 function renderHome(){renderCountdown();setInterval(renderCountdown,1000);let done=state.completedSets.length;document.getElementById("learnedCount").textContent=done*5;document.getElementById("streak").textContent=done;document.getElementById("vocabProgress").style.width=(state.completedSets.includes(todayKey())?100:0)+"%";document.getElementById("vocabStatus").textContent=state.completedSets.includes(todayKey())?"5 / 5 completed":"0 / 5 completed";document.getElementById("pWords").textContent=done*5+" words";document.getElementById("pTests").textContent=state.tests.length+" tests"}
-function renderUnits(){document.getElementById("units").innerHTML=units.map((u,i)=>`<button class="unit" onclick="openUnit(${i})"><small>UNIT ${String(i+1).padStart(2,"0")}</small><b>${u[0]}</b><p>${u[1]}</p></button>`).join("")+["Review 1 · Units 1–3","Review 2 · Units 4–6","Review 3 · Units 7–9","Review 4 · Units 10–12"].map((x,i)=>`<button class="unit" onclick="openReview(${i+1})"><small>CHECKPOINT</small><b>${x}</b><p>Consolidation and mixed practice</p></button>`).join("")}
+function renderUnits(){document.getElementById("units").innerHTML=units.map((u,i)=>`<button class="unit" onclick="openUnit(${i})"><small>UNIT ${String(i+1).padStart(2,"0")}</small><b>${u[0]}</b><p>${u[1]}</p></button>`).join("")+["Review 1 · Units 1–3","Review 2 · Units 4–5"].map((x,i)=>`<button class="unit" onclick="openReview(${i+1})"><small>CHECKPOINT</small><b>${x}</b><p>Consolidation and mixed practice</p></button>`).join("")}
 function openUnit(i){
   const u=units[i];
   window.currentUnit=i;
@@ -159,30 +375,462 @@ function openUnit(i){
   document.getElementById("pageTitle").textContent=`Unit ${String(i+1).padStart(2,"0")} · ${u[0]}`;
   renderUnitTab("overview");
 }
+const unitDetails=[
+{
+    "pages": "8–17",
+    "vocab": [
+      [
+        "police officer",
+        "n.",
+        "cảnh sát",
+        "a community helper who keeps law and order"
+      ],
+      [
+        "garbage collector",
+        "n.",
+        "nhân viên thu gom rác",
+        "a person who collects rubbish"
+      ],
+      [
+        "electrician",
+        "n.",
+        "thợ điện",
+        "a person who installs or repairs electrical systems"
+      ],
+      [
+        "artisan",
+        "n.",
+        "nghệ nhân",
+        "a skilled person who makes things by hand"
+      ],
+      [
+        "handicraft",
+        "n.",
+        "đồ thủ công",
+        "an object made by hand"
+      ],
+      [
+        "pottery",
+        "n.",
+        "đồ gốm; nghề gốm",
+        "objects made from clay"
+      ],
+      [
+        "specialty food",
+        "n.",
+        "đặc sản",
+        "food that is special to a particular area"
+      ],
+      [
+        "tourist attraction",
+        "n.",
+        "điểm thu hút khách du lịch",
+        "a place that visitors like to visit"
+      ]
+    ],
+    "grammar": "Question words before to-infinitives",
+    "concept": "Use a question word (what, where, when, who, how) before a to-infinitive when the sentence refers to information someone needs to decide, know, ask or explain.",
+    "form": "verb + question word + to + base verb. Common verbs in the unit include know, wonder, ask, decide and tell. Use not before the infinitive for a negative choice: what not to do.",
+    "examples": [
+      "We don't know what to do to help the community.",
+      "She asked how to get to the nearest shopping mall."
+    ],
+    "contrast": "Compare an embedded question clause (I don't know where I should go) with the shorter pattern where to go. Do not use a full subject + finite verb after the question word in the to-infinitive pattern.",
+    "phrasals": [
+      [
+        "look around",
+        "be responsible for somebody/something"
+      ],
+      [
+        "come back",
+        "return to a place"
+      ],
+      [
+        "hand down",
+        "pass something to younger people"
+      ],
+      [
+        "find out",
+        "get information about somebody or something"
+      ],
+      [
+        "take care of",
+        "take responsibility for somebody/something"
+      ]
+    ],
+    "pron": "Vowel revision: /æ/, /ɑː/ and /e/",
+    "sounds": [
+      "pack – park",
+      "kettle – cattle",
+      "marry – merry",
+      "chart – chat"
+    ],
+    "skills": [
+      "Reading: brochures about Vong (Ha Noi) and Denby (England), their specialty products and how they are made",
+      "Speaking: give a short presentation about a speciality",
+      "Listening: identify information about a community helper",
+      "Writing: a paragraph (about 100 words) about a favourite community helper"
+    ],
+    "project": "What to change in our community: interview people about local strengths, problems and improvements; collect and report the answers.",
+    "write": "Write about your favourite community helper. Include who the person is, appearance, personality, contribution to the community and your feelings."
+  },
+{
+    "pages": "18–27",
+    "vocab": [
+      [
+        "downtown",
+        "n./adv.",
+        "khu trung tâm",
+        "the central part of a city"
+      ],
+      [
+        "concrete jungle",
+        "n.",
+        "rừng bê tông",
+        "a city area with many buildings and little nature"
+      ],
+      [
+        "sky train",
+        "n.",
+        "tàu điện trên cao",
+        "a train that runs on elevated tracks"
+      ],
+      [
+        "metro",
+        "n.",
+        "tàu điện ngầm",
+        "an underground urban railway"
+      ],
+      [
+        "public amenities",
+        "n.",
+        "tiện ích công cộng",
+        "facilities provided for people in an area"
+      ],
+      [
+        "liveable",
+        "adj.",
+        "đáng sống",
+        "pleasant and suitable to live in"
+      ],
+      [
+        "congested",
+        "adj.",
+        "tắc nghẽn",
+        "too crowded or blocked, especially with traffic"
+      ]
+    ],
+    "grammar": "Double comparatives",
+    "concept": "Use the + comparative, the + comparative to show that two changes happen together: as one thing changes, another thing changes too.",
+    "form": "the + comparative adjective/adverb + subject + verb, the + comparative adjective/adverb + subject + verb. Example pattern: The bigger the city gets, the more crowded it becomes.",
+    "examples": [
+      "The more crowded the city is, the less liveable it becomes.",
+      "The denser the buildings are, the more ugly the city becomes."
+    ],
+    "contrast": "Do not confuse double comparatives with a single comparison using than. The two clauses express a linked relationship, not simply a comparison between two objects.",
+    "phrasals": [
+      [
+        "get around",
+        "travel or move from place to place"
+      ],
+      [
+        "carry out",
+        "do or complete a task"
+      ],
+      [
+        "come down with",
+        "become ill with an illness"
+      ],
+      [
+        "hang out with",
+        "spend time relaxing with someone"
+      ],
+      [
+        "cut down on",
+        "reduce the amount of something"
+      ]
+    ],
+    "pron": "Diphthong revision: /aʊ/, /əʊ/ and /eə/",
+    "sounds": [
+      "downtown",
+      "outdoor",
+      "council",
+      "locate",
+      "repair",
+      "square"
+    ],
+    "skills": [
+      "Reading: an announcement about the Teenovator competition and projects that address city problems",
+      "Speaking: discuss city problems and suggest solutions",
+      "Listening: identify information about life in some cities",
+      "Writing: a paragraph about what you like or dislike about city life"
+    ],
+    "project": "A city in the future: plan population, types of houses, transport, school and entertainment; present a poster.",
+    "write": "Write about what you like or dislike about city life, using the unit's ideas and examples."
+  },
+{
+    "pages": "28–37",
+    "vocab": [
+      [
+        "delay",
+        "n./v.",
+        "sự trì hoãn; trì hoãn",
+        "to make something happen later than planned"
+      ],
+      [
+        "due date",
+        "n.",
+        "hạn đến hạn",
+        "the date by which something must be completed"
+      ],
+      [
+        "optimistic",
+        "adj.",
+        "lạc quan",
+        "expecting good things to happen"
+      ],
+      [
+        "stressed out",
+        "adj.",
+        "căng thẳng",
+        "very worried or anxious"
+      ],
+      [
+        "distractions",
+        "n.",
+        "sự xao nhãng",
+        "things that take attention away from a task"
+      ],
+      [
+        "well-balanced",
+        "adj.",
+        "cân bằng",
+        "including the right amounts of different parts"
+      ],
+      [
+        "accomplish",
+        "v.",
+        "hoàn thành",
+        "to succeed in doing something"
+      ]
+    ],
+    "grammar": "Modal verbs in first conditional sentences",
+    "concept": "The first conditional talks about a possible situation in the present or future and its likely result.",
+    "form": "If + present simple, subject + modal verb + base verb. The textbook reviews can, must, may, might, should and shouldn't in the result clause.",
+    "examples": [
+      "If you exercise regularly, your physical condition may improve.",
+      "If you don't want to be punished, they must follow the rules."
+    ],
+    "contrast": "The if-clause uses the present simple, not will. Choose the modal in the result clause according to meaning: ability, necessity, possibility or advice.",
+    "phrasals": [],
+    "pron": "The sounds /h/ and /r/",
+    "sounds": [
+      "healthy",
+      "happiness",
+      "habit",
+      "ahead",
+      "perhaps",
+      "regularly",
+      "really",
+      "ready",
+      "worrying",
+      "exercise"
+    ],
+    "skills": [
+      "Reading: how a successful celebrity kept a well-balanced life while studying",
+      "Speaking: discuss how to have a well-balanced life",
+      "Listening: identify how teenagers manage time",
+      "Writing: a paragraph about managing time effectively"
+    ],
+    "project": "How good are your classmates at time management? Conduct a survey, count the answers and present findings.",
+    "write": "Write about how to manage your time effectively, using ideas such as scheduling, prioritising and building a daily routine."
+  },
+{
+    "pages": "40–49",
+    "vocab": [
+      [
+        "protect",
+        "v.",
+        "bảo vệ",
+        "to keep someone or something safe"
+      ],
+      [
+        "promote",
+        "v.",
+        "thúc đẩy; quảng bá",
+        "to encourage or support something"
+      ],
+      [
+        "recognise",
+        "v.",
+        "nhận ra; công nhận",
+        "to identify or accept the importance of something"
+      ],
+      [
+        "contribute",
+        "v.",
+        "đóng góp",
+        "to give something to help achieve a result"
+      ],
+      [
+        "observe",
+        "v.",
+        "quan sát",
+        "to watch carefully"
+      ],
+      [
+        "preserve",
+        "v.",
+        "bảo tồn",
+        "to keep something in its original or good condition"
+      ],
+      [
+        "heritage",
+        "n.",
+        "di sản",
+        "the traditions, history and qualities passed down"
+      ],
+      [
+        "magnificent",
+        "adj.",
+        "tráng lệ",
+        "very beautiful, impressive or grand"
+      ]
+    ],
+    "grammar": "The past continuous · Wish + past simple",
+    "concept": "Use the past continuous for an action in progress at a particular time in the past, often as background to another event. Use wish + past simple to express a desire for a present situation to be different.",
+    "form": "was/were + V-ing. Wish + subject + past simple.",
+    "examples": [
+      "We were cooking all morning because we had our friends coming for lunch.",
+      "I wish I had enough money to travel around the world."
+    ],
+    "contrast": "Past continuous focuses on an action in progress; past simple commonly describes a completed event. Wish + past simple refers to an unreal or unwanted present situation, not a past event.",
+    "phrasals": [],
+    "pron": "The sounds /m/ and /l/",
+    "sounds": [
+      "monument",
+      "magnificent",
+      "programme",
+      "custom",
+      "grandma",
+      "landscape",
+      "celebrate",
+      "value",
+      "cultural",
+      "national"
+    ],
+    "skills": [
+      "Reading: how English people keep their cuisine alive",
+      "Speaking: talk about a typical traditional Vietnamese dish",
+      "Listening: identify details about school days in the past",
+      "Writing: a paragraph about school days in the past"
+    ],
+    "project": "Life in your neighbourhood 40 years ago: collect information and pictures from older family members or other sources; make a poster.",
+    "write": "Write about school days in the past, using details such as school time, subjects, leisure activities and transport."
+  },
+{
+    "pages": "50–59",
+    "vocab": [
+      [
+        "learning by rote",
+        "phrase",
+        "học vẹt",
+        "learning by repeating information until it is memorised"
+      ],
+      [
+        "putting up tents",
+        "phrase",
+        "dựng lều",
+        "setting up tents"
+      ],
+      [
+        "giving a performance",
+        "phrase",
+        "biểu diễn",
+        "presenting a show for an audience"
+      ],
+      [
+        "touring a campus",
+        "phrase",
+        "tham quan khuôn viên",
+        "visiting the buildings and grounds of a school or university"
+      ],
+      [
+        "going snorkelling",
+        "phrase",
+        "đi lặn ống thở",
+        "swimming near the surface with a breathing tube"
+      ],
+      [
+        "amazing",
+        "adj.",
+        "đáng kinh ngạc",
+        "very surprising or impressive"
+      ],
+      [
+        "exhilarating",
+        "adj.",
+        "phấn khích",
+        "making you feel very excited"
+      ],
+      [
+        "embarrassing",
+        "adj.",
+        "xấu hổ",
+        "making you feel awkward or ashamed"
+      ]
+    ],
+    "grammar": "The present perfect",
+    "concept": "Use the present perfect to talk about an experience or an action that happened at an unspecified time in the past and is connected to the present.",
+    "form": "have/has + past participle. Negative: have/has not + past participle. Question: Have/Has + subject + past participle?",
+    "examples": [
+      "He has listened to this piece of music.",
+      "Have you ever taken an eco-tour?"
+    ],
+    "contrast": "Use the present perfect when the exact past time is not stated or the experience matters now. Use the past simple with a finished, specific past time.",
+    "phrasals": [],
+    "pron": "The sounds /j/ and /w/",
+    "sounds": [
+      "yellow",
+      "yesterday",
+      "yahoo",
+      "yogurt",
+      "yield",
+      "watching",
+      "sandwich",
+      "highway",
+      "crossword",
+      "forward"
+    ],
+    "skills": [
+      "Reading: different summer-course experiences",
+      "Speaking: talk about a friend's experience of a course",
+      "Listening: identify a pleasant or unpleasant experience at school",
+      "Writing: a paragraph about a pleasant or unpleasant experience at school"
+    ],
+    "project": "Your most memorable experience: describe what happened, what you did, how you felt and why it was memorable.",
+    "write": "Write about your most pleasant or unpleasant experience at school (about 100–120 words)."
+  }
+  ];
 function renderUnitTab(tab){
-  const i=window.currentUnit, u=units[i];
+  const i=window.currentUnit, u=units[i], d=unitDetails[i];
   const tabs=[ ["overview","Overview"],["vocabulary","Vocabulary"],["grammar","Grammar"],["pronunciation","Pronunciation"],["practice","Practice"] ];
+  const source=`<p class="muted"><b>Textbook source:</b> Global Success 9 · Unit ${i+1} · pp. ${d.pages}. Definitions and teaching notes are tutor paraphrases; the unit topics and language focus follow the Student's Book.</p>`;
   let body="";
-  if(tab==="overview") body=`<div class="notice"><b>Unit focus:</b> ${u[1]}. This unit follows the Global Success textbook as its foundation, with an additional advanced track for entrance-exam preparation.</div><div class="lessonGrid" style="margin-top:16px"><div class="lessonCard"><span class="pill">01 · WORDS</span><h4>Vocabulary in context</h4><p class="muted">Learn topic words, pronunciation, word forms, collocations and example sentences.</p><button class="btn soft" onclick="renderUnitTab('vocabulary')">Start vocabulary →</button></div><div class="lessonCard"><span class="pill">02 · LANGUAGE</span><h4>Grammar explained</h4><p class="muted">Detailed explanations, form, meaning, usage, exceptions and common mistakes.</p><button class="btn soft" onclick="renderUnitTab('grammar')">Start grammar →</button></div><div class="lessonCard"><span class="pill">03 · SOUNDS</span><h4>Pronunciation</h4><p class="muted">Sound focus, word stress, sentence rhythm and guided examples.</p><button class="btn soft" onclick="renderUnitTab('pronunciation')">Start pronunciation →</button></div><div class="lessonCard"><span class="pill">04 · APPLY</span><h4>Practice & exam challenge</h4><p class="muted">Guided questions, independent practice and an advanced challenge.</p><button class="btn soft" onclick="renderUnitTab('practice')">Start practice →</button></div></div>`;
-  if(tab==="vocabulary") body=`<h3>Vocabulary · ${u[0]}</h3><p class="muted">Build a useful vocabulary set around: <b>${u[1]}</b>.</p><div class="notice">Each word lesson is designed to include pronunciation, part of speech, Vietnamese meaning, an example in context, word family, collocations, synonyms and an original-sentence task. Daily five-word revision is available in Daily Vocabulary.</div><p><button class="btn" onclick="showPage('vocab')">Open Daily Vocabulary →</button></p><p class="muted">Textbook vocabulary should be entered from the corresponding Global Success unit. Advanced extension words are kept separate so the student can distinguish textbook content from extra exam vocabulary.</p>`;
-  if(tab==="grammar") body=`<h3>Grammar · ${u[0]}</h3><p class="muted"><b>Textbook language focus:</b> ${u[2]}.</p><div class="notice">Detailed Tutor lesson structure</div><ol class="muted"><li><b>Concept:</b> what the structure means and when it is used.</li><li><b>Form:</b> affirmative, negative and question patterns.</li><li><b>Usage:</b> examples in realistic contexts.</li><li><b>Contrast:</b> similar structures and how to tell them apart.</li><li><b>Common errors:</b> typical learner mistakes and corrections.</li><li><b>Exam transfer:</b> multiple choice, error recognition and sentence transformation.</li></ol><p class="muted">The exact textbook explanation and examples should be transcribed from the matching book pages before treating this lesson as the final study material.</p>`;
-  if(tab==="pronunciation") body=`<h3>Pronunciation · ${u[0]}</h3><p class="muted">Practice the pronunciation focus associated with this unit in the textbook.</p><div class="lessonCard"><b>Study sequence</b><ol class="muted"><li>Listen to or review the target sound.</li><li>Notice mouth position and sound contrasts.</li><li>Practice the target words.</li><li>Identify the sound or stress pattern in exam-style questions.</li></ol></div>`;
-  if(tab==="practice") body=`<h3>Practice · ${u[0]}</h3><p class="muted">Apply this unit's vocabulary and grammar in increasingly demanding tasks.</p><div class="lessonGrid"><div class="lessonCard"><b>Track A · Core</b><p class="muted">Recognition, controlled practice and accurate sentence use.</p><button class="btn soft" onclick="startQuiz('core');showPage('practice')">Core practice →</button></div><div class="lessonCard"><b>Track B · Advanced</b><p class="muted">Lexical-grammar, contextual vocabulary and exam reasoning.</p><button class="btn" onclick="startQuiz('advanced');showPage('practice')">Advanced challenge →</button></div></div>`;
-  // Unit 1 is populated from the uploaded Global Success 9 Student's Book, pp. 8–17.
-  if(i===0 && tab==="overview") body=`<div class="notice"><b>Textbook source:</b> Global Success 9, Unit 1: Local Community (pp. 8–17). The unit covers community helpers, traditional handicrafts and specialty food; vowel revision /æ/, /ɑː/, /e/; question words before to-infinitives; and phrasal verbs (1).</div><div class="lessonGrid" style="margin-top:16px"><div class="lessonCard"><span class="pill">01 · VOCABULARY</span><h4>Community & local products</h4><p class="muted">Community helpers, places of interest, handicrafts and specialty food.</p><button class="btn soft" onclick="renderUnitTab('vocabulary')">Open vocabulary →</button></div><div class="lessonCard"><span class="pill">02 · GRAMMAR</span><h4>Question words + to-infinitives</h4><p class="muted">Learn question word + to-infinitive and the five phrasal verbs in the unit.</p><button class="btn soft" onclick="renderUnitTab('grammar')">Open grammar →</button></div><div class="lessonCard"><span class="pill">03 · PRONUNCIATION</span><h4>Vowel revision</h4><p class="muted">Contrast /æ/, /ɑː/ and /e/ with the textbook word pairs.</p><button class="btn soft" onclick="renderUnitTab('pronunciation')">Open sounds →</button></div><div class="lessonCard"><span class="pill">04 · SKILLS</span><h4>Specialty products & community helpers</h4><p class="muted">Reading about Vong and Denby, listening, speaking and writing.</p><button class="btn soft" onclick="renderUnitTab('practice')">Open practice →</button></div></div><p class="muted" style="margin-top:12px">Source mapping: Getting Started (pp. 8–9), A Closer Look 1 (p. 10), A Closer Look 2 (p. 11), Communication (p. 12), Skills 1–2 (pp. 13–15), Looking Back (p. 16), Project (p. 17).</p>`;
-  if(i===0 && tab==="vocabulary") body=`<h3>Vocabulary · Local Community</h3><p class="muted"><b>Textbook source:</b> Unit 1, A Closer Look 1 and Looking Back (pp. 10, 16).</p><h4>1. Community helpers</h4><div class="lessonCard"><p><b>police officer</b> — a person who keeps law and order and protects people.</p><p><b>garbage collector</b> — a person who collects rubbish.</p><p><b>electrician</b> — a person who checks and repairs electrical equipment and wires.</p><p><b>firefighter</b> — a person who puts out fires and saves people from dangerous fires.</p><p><b>delivery person</b> — a person who takes packages to people's houses or workplaces.</p></div><h4>2. Traditional handicrafts & local products</h4><div class="lessonCard"><p><b>artisan</b> — a skilled craft worker who makes things by hand.</p><p><b>handicraft</b> — an object made by hand.</p><p><b>pottery</b> — pots, dishes and other objects made from clay.</p><p><b>specialty food</b> — a food that is special to a particular area.</p><p><b>tourist attraction</b> — a place that is popular with visitors.</p></div><h4>3. Other key words from the unit</h4><p><b>suburb</b> — an area outside the centre of a city · <b>facilities</b> — buildings, equipment and services for a particular purpose · <b>community</b> — people living in a particular area · <b>get on with</b> — have a good relationship with someone · <b>remind (someone) of</b> — make someone remember someone or something.</p><h4>4. Words in the Vong & Denby reading</h4><p><b>preserve</b> — keep something as it is · <b>shorten</b> — make shorter · <b>fragrance</b> — a pleasant smell · <b>original</b> — existing since the beginning · <b>function</b> — purpose.</p><p class="muted">Extension vocabulary is not mixed into this textbook list; add it in a separate section only when creating the advanced track.</p>`;
-  if(i===0 && tab==="grammar") body=`<h3>Grammar · Local Community</h3><p class="muted"><b>Textbook source:</b> A Closer Look 2, p. 11; Looking Back, p. 16.</p><h4>1. Question words before to-infinitives</h4><div class="notice">Use a question word such as <b>what, where, when, who, how</b> before <b>to + verb</b> when we want to know, ask, wonder or decide about the information expressed by the question word.</div><p><b>Pattern:</b> subject + verb (e.g. know, ask, wonder, decide, tell) + question word + to-infinitive.</p><p><b>Examples from the textbook:</b></p><ul><li>We don't know <b>what to do</b> to help the community.</li><li>She asked <b>how to get</b> to the nearest shopping mall.</li></ul><p><b>Negative:</b> use <i>not</i> before the to-infinitive where needed, e.g. what <b>not to do</b>. The question word introduces the information being considered; the infinitive expresses the action.</p><h4>Common patterns</h4><ul><li>what to do / what to buy</li><li>where to go</li><li>how to get there</li><li>who to ask</li><li>when to leave</li></ul><h4>2. Phrasal verbs (1)</h4><div class="lessonCard"><p><b>look around</b> — be responsible for somebody/something</p><p><b>come back</b> — return to a place</p><p><b>hand down</b> — pass something to younger people</p><p><b>find out</b> — get information about somebody or something</p><p><b>take care of</b> — take responsibility for somebody/something</p></div><p class="muted">Note: learn each phrasal verb as a unit with its meaning and object pattern. Do not translate each word separately.</p><h4>Textbook practice focus</h4><p>Complete sentences with a suitable question word; rewrite sentences using question words + to-infinitives; match phrasal verbs to meanings; complete sentences with the correct form of the phrasal verbs.</p>`;
-  if(i===0 && tab==="pronunciation") body=`<h3>Pronunciation · Local Community</h3><p class="muted"><b>Textbook focus:</b> vowel revision /æ/, /ɑː/ and /e/ (A Closer Look 1, p. 10).</p><div class="lessonCard"><h4>Minimal pairs from the textbook</h4><p><b>pack</b> /pæk/ – <b>park</b> /pɑːk/</p><p><b>kettle</b> /ˈketl/ – <b>cattle</b> /ˈkætl/</p><p><b>marry</b> /ˈmæri/ – <b>merry</b> /ˈmeri/</p><p><b>chart</b> /tʃɑːt/ – <b>chat</b> /tʃæt/</p><p>Focus on distinguishing /æ/, /ɑː/ and /e/ while listening and repeating.</p></div><p><b>Textbook sentence practice:</b></p><ol><li>Thanks to garbage collectors, our streets are clean.</li><li>My grandmother is a well-known artist.</li><li>That bakery makes the best bread in our neighbourhood.</li><li>Do you know where to buy bamboo beds?</li><li>We sometimes go to the park to relax.</li></ol><p class="muted">The book instructs learners to listen, underline the target vowel words, then practise the sentences. Audio-dependent answers should be checked against the recording.</p>`;
-  if(i===0 && tab==="practice") body=`<h3>Practice · Local Community</h3><p class="muted"><b>Textbook source:</b> Unit 1, pp. 9–17. Tasks below follow the book's sections; use the printed book for the complete exercise wording and listening audio.</p><div class="lessonCard"><h4>Core textbook skills</h4><ul><li>Getting Started: complete the conversation, match vocabulary with definitions, and identify community places.</li><li>Communication: ask for help and respond; discuss places of interest.</li><li>Skills 1: read the brochures about Vong (Ha Noi) and Denby (England), identify specialty products and their production methods.</li><li>Skills 2: listen about a community helper and write a paragraph (about 100 words) about your favourite community helper.</li><li>Project: “What to change in our community” — interview people and report suggested improvements.</li></ul></div><div class="lessonCard"><h4>Writing task from p. 15</h4><p>Write a paragraph (about 100 words) about your favourite community helper. Include: who he/she is, what he/she looks like, what he/she is like, what he/she does for the community, and how you feel about him/her.</p></div><div class="lessonCard"><h4>Advanced transfer · clearly marked extension</h4><p>After mastering the textbook tasks, practise sentence transformation with question word + to-infinitive, phrasal-verb gap fills, word formation (artisan, handicraft, electrician, collect), and short reading inference questions about local products.</p></div>`;
+  if(tab==="overview") body=`${source}<div class="notice"><b>Unit focus:</b> ${u[1]}. <b>Language focus:</b> ${u[2]}. This page separates textbook content from tutor explanations and practice guidance.</div><div class="lessonGrid" style="margin-top:16px"><div class="lessonCard"><span class="pill">01 · VOCABULARY</span><h4>Topic vocabulary</h4><p class="muted">${d.vocab.slice(0,5).map(x=>x[0]).join(" · ")}</p><button class="btn soft" onclick="renderUnitTab('vocabulary')">Open vocabulary →</button></div><div class="lessonCard"><span class="pill">02 · GRAMMAR</span><h4>${d.grammar}</h4><p class="muted">Concept, form, examples, contrast and common errors.</p><button class="btn soft" onclick="renderUnitTab('grammar')">Open grammar →</button></div><div class="lessonCard"><span class="pill">03 · PRONUNCIATION</span><h4>${d.pron}</h4><p class="muted">Target sounds, word stress or sentence rhythm from the book.</p><button class="btn soft" onclick="renderUnitTab('pronunciation')">Open pronunciation →</button></div><div class="lessonCard"><span class="pill">04 · SKILLS & PROJECT</span><h4>Use the language in context</h4><p class="muted">${d.skills.join(" · ")}</p><button class="btn soft" onclick="renderUnitTab('practice')">Open practice →</button></div></div><div class="lessonCard" style="margin-top:14px"><h4>Project from the unit</h4><p>${d.project}</p></div>`;
+  if(tab==="vocabulary") body=`${source}<h3>Vocabulary · ${u[0]}</h3><div class="lessonCard"><table><thead><tr><th>Word / phrase</th><th>Part of speech</th><th>Vietnamese</th><th>Meaning in context</th></tr></thead><tbody>${d.vocab.map(x=>`<tr><td><b class="word">${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join("")}</tbody></table></div>${d.phrasals.length?`<h4>Phrasal verbs in this unit</h4><div class="lessonCard">${d.phrasals.map(x=>`<p><b>${x[0]}</b> — ${x[1]}</p>`).join("")}</div>`:""}<div class="notice" style="margin-top:14px">The vocabulary selections are taken from the unit's A Closer Look 1 / related textbook tasks. The Vietnamese glosses and short definitions are study aids, not verbatim textbook definitions.</div><button class="btn soft" onclick="showPage('vocab')">Open daily vocabulary review →</button>`;
+  if(tab==="grammar") body=`${source}<h3>Grammar · ${d.grammar}</h3><div class="notice"><b>Concept</b><br>${d.concept}</div><div class="lessonCard"><h4>Form</h4><p>${d.form}</p></div><div class="lessonCard"><h4>Examples</h4><ul>${d.examples.map(x=>`<li>${x}</li>`).join("")}</ul><p class="muted">Examples are adapted to illustrate the textbook structure; consult the cited pages for the complete exercise set.</p></div><div class="lessonCard"><h4>Contrast / common errors</h4><p>${d.contrast}</p></div>${d.phrasals.length?`<div class="lessonCard"><h4>Phrasal verbs (textbook list)</h4>${d.phrasals.map(x=>`<p><b>${x[0]}</b> — ${x[1]}</p>`).join("")}</div>`:""}<div class="notice"><b>Study sequence:</b> explain the meaning → identify the form → compare similar structures → complete the textbook exercises → apply the structure in your own sentences.</div>`;
+  if(tab==="pronunciation") body=`${source}<h3>Pronunciation · ${u[0]}</h3><div class="notice"><b>Textbook focus:</b> ${d.pron}</div><div class="lessonCard"><h4>Words / sentences to practise</h4><ul>${d.sounds.map(x=>`<li>${x}</li>`).join("")}</ul></div><p class="muted">Use the audio tracks in the Student's Book to listen and repeat. The written list here is a practice guide; it does not replace the textbook audio or its listening instructions.</p>`;
+  if(tab==="practice") body=`${source}<h3>Skills & practice · ${u[0]}</h3><div class="lessonCard"><h4>Textbook skills map</h4><ul>${d.skills.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="lessonCard"><h4>Writing focus</h4><p>${d.write}</p></div><div class="lessonCard"><h4>Project</h4><p>${d.project}</p></div><div class="notice"><b>Practice order:</b> complete the matching Getting Started, A Closer Look, Communication, Skills and Looking Back exercises in the printed book. Listening answers require the original audio. No missing audio or answer key has been invented here.</div>`;
   document.getElementById("unitWorkspace").innerHTML=`<div class="card"><span class="pill">UNIT ${String(i+1).padStart(2,"0")} · GLOBAL SUCCESS</span><h2 style="font:30px Georgia,serif;margin:10px 0">${u[0]}</h2><p class="muted">${u[1]}</p><div class="progress"><i style="width:0%"></i></div><small class="muted">Your unit progress will be tracked as lessons and exercises are completed.</small><div class="lessonTabs">${tabs.map(t=>`<button class="${t[0]===tab?'active':''}" onclick="renderUnitTab('${t[0]}')">${t[1]}</button>`).join("")}</div><div class="lessonPanel">${body}</div></div>`;
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function openReview(n){showPage("unitPage");document.getElementById("pageTitle").textContent=`Review ${n}`;document.getElementById("unitWorkspace").innerHTML=`<button class="backlink" onclick="showPage('learn')">← Back to Learning Path</button><div class="card"><span class="pill">REVIEW ${n} · CHECKPOINT</span><h2 style="font:28px Georgia,serif">Units ${(n-1)*3+1}–${n*3}</h2><p class="muted">Consolidate vocabulary, grammar and pronunciation from these three units.</p><div class="lessonGrid"><div class="lessonCard"><h4>Vocabulary review</h4><p class="muted">Recall definitions, word forms and collocations.</p></div><div class="lessonCard"><h4>Grammar review</h4><p class="muted">Explain and apply the key structures.</p></div><div class="lessonCard"><h4>Mixed practice</h4><p class="muted">Combine topics in context.</p></div><div class="lessonCard"><h4>Progress checkpoint</h4><p class="muted">Record strengths and topics to revisit.</p></div></div></div>`;window.scrollTo({top:0,behavior:"smooth"})}
+function openReview(n){showPage("unitPage");document.getElementById("pageTitle").textContent=`Review ${n}`;document.getElementById("unitWorkspace").innerHTML=`<button class="backlink" onclick="showPage('learn')">← Back to Learning Path</button><div class="card"><span class="pill">REVIEW ${n} · CHECKPOINT</span><h2 style="font:28px Georgia,serif">Units ${n===1?"1–3":"4–5"}</h2><p class="muted">Review the textbook vocabulary, pronunciation and grammar for the units in this checkpoint.</p><div class="lessonGrid"><div class="lessonCard"><h4>Units in this review</h4><ul>${units.slice(n===1?0:3,n===1?3:5).map((u,j)=>`<li><b>${u[0]}</b> — ${u[2]}</li>`).join("")}</ul></div><div class="lessonCard"><h4>Vocabulary review</h4><p class="muted">Review the selected textbook terms in each unit and use them in context.</p></div><div class="lessonCard"><h4>Grammar review</h4><p class="muted">Explain each listed structure, identify its form and correct common errors.</p></div><div class="lessonCard"><h4>Pronunciation review</h4><p class="muted">Revisit the sound, stress or intonation focus in the textbook book map.</p></div></div></div>`;window.scrollTo({top:0,behavior:"smooth"})}
 function currentSet(){return wordSets[setIndex()]}
-function renderVocab(){let set=currentSet();document.getElementById("vocabDayTitle").textContent="Day "+(dayIndex()+1)+" · Five focus words";document.getElementById("wordList").innerHTML=set.map((x,i)=>`<div class="vocabrow"><div><div class="word">${i+1}. ${x.w} <span class="tag">${x.t}</span></div><div class="muted">${x.p} · ${x.m}</div><div class="muted"><i>${x.e}</i><br><b>Collocation:</b> ${x.c}</div></div><span class="tag">+1</span></div>`).join("");let prev=wordSets[(setIndex()-1+wordSets.length)%wordSets.length];document.getElementById("reviewList").innerHTML=prev.map((x,i)=>`<div style="margin:12px 0"><b class="word">${x.w}</b><textarea class="field" rows="2" placeholder="Write an original sentence using ${x.w}..." id="rev${i}">${state.reviewAnswers[todayKey()+"_"+i]||""}</textarea></div>`).join("");document.getElementById("reviewBanner").textContent="Review yesterday's five words by writing original sentences. Then learn today's five new words. The review set changes automatically with the date.";document.getElementById("vocabFeedback").textContent=state.completedSets.includes(todayKey())?"Today's vocabulary set is completed.":""}
+function renderVocab(){let set=currentSet();document.getElementById("vocabDayTitle").textContent="Day "+(dayIndex()+1)+" · Five textbook focus words";document.getElementById("wordList").innerHTML=set.map((x,i)=>`<div class="vocabrow"><div><div class="word">${i+1}. ${x.w} <span class="tag">${x.t}</span></div><div class="muted">${x.p} · ${x.m}</div><div class="muted"><i>${x.e}</i><br><b>Collocation:</b> ${x.c}</div></div><span class="tag">+1</span></div>`).join("");let prev=wordSets[(setIndex()-1+wordSets.length)%wordSets.length];document.getElementById("reviewList").innerHTML=prev.map((x,i)=>`<div style="margin:12px 0"><b class="word">${x.w}</b><textarea class="field" rows="2" placeholder="Write an original sentence using ${x.w}..." id="rev${i}">${state.reviewAnswers[todayKey()+"_"+i]||""}</textarea></div>`).join("");document.getElementById("reviewBanner").textContent="Review yesterday's five words by writing original sentences. Then learn today's five new words. The review set changes automatically with the date and rotates through textbook vocabulary from Units 1–5.";document.getElementById("vocabFeedback").textContent=state.completedSets.includes(todayKey())?"Today's vocabulary set is completed.":""}
 function completeVocab(){if(!state.completedSets.includes(todayKey()))state.completedSets.push(todayKey());save();renderVocab();renderHome();document.getElementById("vocabFeedback").textContent="Lovely work — today's five-word set is marked complete ♡"}
 function saveReview(){for(let i=0;i<5;i++)state.reviewAnswers[todayKey()+"_"+i]=document.getElementById("rev"+i).value;save();document.getElementById("reviewFeedback").textContent="Your sentences are saved in this browser. Read them aloud and check that each word is used naturally."}
-function renderBank(){document.getElementById("bank").innerHTML=wordSets.flat().map(x=>`<div class="vocabrow"><div><b class="word">${x.w}</b> <span class="muted">${x.t} · ${x.m}</span><div class="muted">${x.c}</div></div><span class="tag">Advanced</span></div>`).join("")}
+function renderBank(){document.getElementById("bank").innerHTML=wordSets.flat().map(x=>`<div class="vocabrow"><div><b class="word">${x.w}</b> <span class="muted">${x.t} · ${x.m}</span><div class="muted">${x.c}</div></div><span class="tag">Textbook</span></div>`).join("")}
 const quizzes={core:[["Choose the correct form: She ___ in this city since 2020.",["lives","has lived","is living","lived"],1,"Present perfect connects a past starting point with the present."],["If it rains tomorrow, we ___ at home.",["stay","stayed","will stay","would stay"],2,"First conditional: If + present simple, will + infinitive."],["The book ___ by millions of readers.",["has read","has been read","read","is reading"],1,"Present perfect passive: has/have been + past participle."],["He asked me where I ___.",["live","lived","am living","will live"],1,"Reported questions generally use statement word order and backshift when appropriate."],["Choose the correct relative pronoun: The girl ___ won is my friend.",["which","whose","who","where"],2,"Who refers to people as the subject of a relative clause."]],advanced:[["The new policy aims to ___ the adverse effects of air pollution.",["alleviate","allocate","obstruct","derive"],0,"Alleviate means to make a problem or suffering less severe."],["The committee failed to reach a ___ after hours of discussion.",["consensus","controversy","consequence","conscience"],0,"Reach a consensus = arrive at general agreement."],["Choose the correct word form: The region is known for its rich ___. (DIVERSE)",["diversity","diverse","diversify","diversely"],0,"The adjective rich is followed by a noun: diversity."],["Which sentence is grammatically correct?",["Despite of the rain, we continued.","Although the rain, we continued.","Despite the heavy rain, we continued.","In spite the rain, we continued."],2,"Despite + noun phrase; although + clause; in spite of + noun phrase."],["Her explanation was so ___ that even the critics accepted it.",["compel","compelling","compulsion","compelled"],1,"Compelling is an adjective meaning convincing or persuasive."]]};
 let activeQuiz=[];
 function startQuiz(type){activeQuiz=quizzes[type];document.getElementById("quizTitle").textContent=type==="core"?"Core knowledge check":"Advanced challenge";document.getElementById("quizMeta").textContent="5 questions · choose one answer each";document.getElementById("quizArea").innerHTML=activeQuiz.map((q,i)=>`<div class="quizq"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}<div id="ex${i}" class="muted"></div></div>`).join("")+`<button class="btn" style="margin-top:15px" onclick="submitQuiz()">Submit answers</button><div id="quizResult"></div>`}
